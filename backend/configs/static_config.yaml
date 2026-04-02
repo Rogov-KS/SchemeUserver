@@ -1,0 +1,30 @@
+components_manager:
+  task_processors:
+    main-task-processor:
+      worker_threads: 4
+    fs-task-processor:
+      worker_threads: 1
+
+  components:
+    server:
+      listener:
+        port: $server-port
+        task_processor: main-task-processor
+
+    logging:
+      fs-task-processor: fs-task-processor
+      loggers:
+        default:
+          file_path: '@stderr'
+          level: info
+          overflow_behavior: discard
+
+    handler-health:
+      path: /health
+      method: GET
+      task_processor: main-task-processor
+
+    handler-scheme:
+      path: /run
+      method: POST
+      task_processor: main-task-processor
