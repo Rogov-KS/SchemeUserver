@@ -1,9 +1,16 @@
+[README in Russian](README.ru.md)
+
 # SchemeUserver
 
-Mini full-stack project:
-- C++ backend on `userver`
-- minimal one-page frontend on `React`
-- Scheme expression runtime embedded into backend
+Mini full-stack project: a C++ **userver** backend with an embedded Scheme expression runtime and a minimal one-page **React** frontend that sends expressions to the server over HTTP.
+
+## Run with Docker
+
+```bash
+docker compose up --build
+```
+
+Then open **http://localhost:5173** in your browser for the frontend (Vite). The backend API is at **http://localhost:8080** if you need it directly.
 
 ## Project structure
 
@@ -32,41 +39,3 @@ Embedded Scheme subset (not full R5RS):
 - Comparisons (return `1` or `0`): `>`, `<`, `<=`, `>=`, `=`
 - Special forms: `define`, `if`, `begin`, `lambda`
 - User-defined procedures (including recursion), e.g. `(begin (define (fact n) (if (<= n 1) 1 (* n (fact (- n 1))))) (fact 5))` → `120`
-
-## Run with Docker Compose
-
-```bash
-docker compose up --build
-```
-
-After start:
-- frontend: `http://localhost:5173`
-- backend: `http://localhost:8080`
-
-## Local run (without Docker)
-
-### Backend
-
-If `userver` is already installed on the system:
-
-```bash
-cmake -S . -B build -GNinja -DSCHEMEUSERVER_FETCH_USERVER=OFF
-cmake --build build --target scheme-userver -j
-./build/scheme-userver --config backend/configs/static_config.yaml --config_vars backend/configs/config_vars.yaml
-```
-
-If you want CMake to fetch `userver` automatically:
-
-```bash
-cmake -S . -B build -GNinja -DSCHEMEUSERVER_FETCH_USERVER=ON
-cmake --build build --target scheme-userver -j
-./build/scheme-userver --config backend/configs/static_config.yaml --config_vars backend/configs/config_vars.yaml
-```
-
-### Frontend
-
-```bash
-cd frontend
-npm install
-npm run dev -- --host 0.0.0.0 --port 5173
-```
