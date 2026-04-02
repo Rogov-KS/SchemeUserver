@@ -43,9 +43,12 @@ add_executable(
 add_library(
     scheme-runtime-lib
     backend/scheme/scheme_runtime.cpp
+    backend/scheme/tokenizer.cpp
+    backend/scheme/parser.cpp
+    backend/scheme/eval.cpp
 )
 
-target_include_directories(scheme-runtime-lib PUBLIC backend)
+target_include_directories(scheme-runtime-lib PUBLIC backend backend/scheme)
 
 target_include_directories(scheme-userver PRIVATE backend)
 target_link_libraries(scheme-userver PRIVATE userver::core scheme-runtime-lib)
