@@ -57,23 +57,21 @@ function App() {
       <h1>SchemeUserver</h1>
 
       <section className="card">
-        <h2>Step 1/2: hello from backend</h2>
-        <button onClick={callHello} disabled={isLoadingHello}>
-          {isLoadingHello ? "Loading..." : "Call /hello"}
-        </button>
-        {helloResult && <p className="ok">{helloResult}</p>}
-        {helloError && <p className="error">{helloError}</p>}
+        <h2>Welcome</h2>
+        <p>
+          Try a Scheme expression below and run it on the backend interpreter.
+        </p>
       </section>
 
       <section className="card">
-        <h2>Step 3: run Scheme expression</h2>
+        <h2>Scheme expression</h2>
         <textarea
           rows={5}
           value={expression}
           onChange={(event) => setExpression(event.target.value)}
         />
         <button onClick={runScheme} disabled={isRunningScheme}>
-          {isRunningScheme ? "Running..." : "Run /run"}
+          Run
         </button>
         {runResult && (
           <pre className={runResult.ok ? "ok" : "error"}>
@@ -81,6 +79,34 @@ function App() {
           </pre>
         )}
       </section>
+
+      <section className="card">
+        <details>
+          <summary>Scheme syntax quick reference</summary>
+          <p>Everything is an S-expression: <code>(operator arg1 arg2)</code>.</p>
+          <ul>
+            <li>Numbers: <code>42</code>, <code>-7</code></li>
+            <li>Arithmetic: <code>(+ 1 2)</code>, <code>(* 2 3)</code></li>
+            <li>Nested calls: <code>(+ 1 (* 2 3))</code></li>
+            <li>Definitions: <code>(define x 10)</code></li>
+            <li>Functions: <code>(define (square x) (* x x))</code></li>
+            <li>Conditionals: <code>(if (&gt; x 0) x 0)</code></li>
+            <li>
+              Function composition:{" "}
+              <code>
+                (define (sum-of-squares a b) (+ (square a) (square b)))
+              </code>
+            </li>
+            <li>
+              Recursive factorial:{" "}
+              <code>
+                (define (fact n) (if (&lt;= n 1) 1 (* n (fact (- n 1)))))
+              </code>
+            </li>
+          </ul>
+        </details>
+      </section>
+
     </main>
   );
 }
