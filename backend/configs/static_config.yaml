@@ -19,8 +19,8 @@ components_manager:
           level: info
           overflow_behavior: discard
 
-    handler-hello:
-      path: /hello
+    handler-health:
+      path: /health
       method: GET
       task_processor: main-task-processor
 

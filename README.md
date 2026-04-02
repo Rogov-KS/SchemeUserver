@@ -7,16 +7,16 @@ Mini full-stack project:
 
 ## Project structure
 
-- `backend/` — backend sources (`/hello`, `/run`) and embedded Scheme runtime
+- `backend/` — backend sources (`/health`, `/run`) and embedded Scheme runtime
 - `backend/configs/` — `userver` static config and variables
 - `frontend/` — Vite + React app
 - `docker-compose.yml` — run backend + frontend together
 
 ## API
 
-- `GET /hello`
+- `GET /health`
   - response example:
-  - `{"message":"Hello from SchemeUserver backend!"}`
+  - `{"ok":true}`
 
 - `POST /run`
   - request body:
@@ -24,11 +24,14 @@ Mini full-stack project:
   - response example:
   - `{"ok":true,"expression":"(+ 1 (* 2 3))","result":"7"}`
 
-Supported operators in embedded Scheme runtime:
-- `+`
-- `-`
-- `*`
-- `/`
+The `expression` field may contain several top-level forms; they run in order, and the **last** value is returned.
+
+Embedded Scheme subset (not full R5RS):
+
+- Built-in arithmetic: `+`, `-`, `*`, `/`
+- Comparisons (return `1` or `0`): `>`, `<`, `<=`, `>=`, `=`
+- Special forms: `define`, `if`, `begin`, `lambda`
+- User-defined procedures (including recursion), e.g. `(begin (define (fact n) (if (<= n 1) 1 (* n (fact (- n 1))))) (fact 5))` → `120`
 
 ## Run with Docker Compose
 

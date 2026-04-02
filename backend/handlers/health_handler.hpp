@@ -6,9 +6,9 @@
 
 namespace handlers {
 
-class HelloHandler final : public userver::server::handlers::HttpHandlerBase {
+class HealthHandler final : public userver::server::handlers::HttpHandlerBase {
  public:
-  static constexpr std::string_view kName = "handler-hello";
+  static constexpr std::string_view kName = "handler-health";
 
   using HttpHandlerBase::HttpHandlerBase;
 

@@ -36,7 +36,7 @@ userver_setup_environment()
 add_executable(
     scheme-userver
     backend/main.cpp
-    backend/handlers/hello_handler.cpp
+    backend/handlers/health_handler.cpp
     backend/handlers/scheme_handler.cpp
 )
 

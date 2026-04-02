@@ -8,28 +8,9 @@ type RunResponse = {
 };
 
 function App() {
-  const [helloResult, setHelloResult] = useState<string>("");
-  const [helloError, setHelloError] = useState<string>("");
   const [expression, setExpression] = useState<string>("(+ 1 (* 2 3))");
   const [runResult, setRunResult] = useState<RunResponse | null>(null);
-  const [isLoadingHello, setIsLoadingHello] = useState(false);
   const [isRunningScheme, setIsRunningScheme] = useState(false);
-
-  const callHello = async () => {
-    setIsLoadingHello(true);
-    setHelloError("");
-    setHelloResult("");
-    try {
-      const response = await fetch("/api/hello");
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const payload = (await response.json()) as { message?: string };
-      setHelloResult(payload.message ?? "Empty message");
-    } catch (error) {
-      setHelloError(error instanceof Error ? error.message : "Request failed");
-    } finally {
-      setIsLoadingHello(false);
-    }
-  };
 
   const runScheme = async () => {
     setIsRunningScheme(true);
@@ -83,24 +64,35 @@ function App() {
       <section className="card">
         <details>
           <summary>Scheme syntax quick reference</summary>
-          <p>Everything is an S-expression: <code>(operator arg1 arg2)</code>.</p>
+          <p>
+            Everything is an S-expression: <code>(operator arg1 arg2)</code>. You can
+            put several top-level forms in one request; they run in order and the last
+            value is returned.
+          </p>
           <ul>
             <li>Numbers: <code>42</code>, <code>-7</code></li>
             <li>Arithmetic: <code>(+ 1 2)</code>, <code>(* 2 3)</code></li>
             <li>Nested calls: <code>(+ 1 (* 2 3))</code></li>
             <li>Definitions: <code>(define x 10)</code></li>
             <li>Functions: <code>(define (square x) (* x x))</code></li>
-            <li>Conditionals: <code>(if (&gt; x 0) x 0)</code></li>
             <li>
-              Function composition:{" "}
+              Conditionals (with <code>x</code> in scope):{" "}
               <code>
-                (define (sum-of-squares a b) (+ (square a) (square b)))
+                (begin (define x 10) (if (&gt; x 0) x 0))
+              </code>
+            </li>
+            <li>
+              Two functions then a call:{" "}
+              <code>
+                (begin (define (square x) (* x x)) (define (sum-of-squares a b) (+
+                (square a) (square b))) (sum-of-squares 3 4))
               </code>
             </li>
             <li>
               Recursive factorial:{" "}
               <code>
-                (define (fact n) (if (&lt;= n 1) 1 (* n (fact (- n 1)))))
+                (begin (define (fact n) (if (&lt;= n 1) 1 (* n (fact (- n 1)))))
+                (fact 5))
               </code>
             </li>
           </ul>
